@@ -1,0 +1,257 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    background: #0b0b14;
+    background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+/* TITLE */
+.title {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    font-family: cursive;
+    color: white;
+    text-shadow: 0 0 10px #fff, 0 0 25px #ff69b4;
+}
+
+/* SUN */
+.sun {
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, #ffd54f, #ff9800);
+    border-radius: 50%;
+    box-shadow: 0 0 30px rgba(255,200,0,0.9),
+                0 0 60px rgba(255,150,0,0.6);
+    animation: sunPulse 2s infinite ease-in-out;
+}
+
+.sun::before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        rgba(255,200,0,0.6) 0deg 10deg,
+        transparent 10deg 20deg
+    );
+    animation: rotateSun 6s linear infinite;
+}
+
+@keyframes sunPulse {
+    50% { transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes rotateSun {
+    to { transform: rotate(360deg); }
+}
+
+/* CONTAINER */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    height: 500px;
+}
+
+/* PLANTS */
+.plant {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.center { left: 50%; transform: translateX(-50%); }
+.left { left: 50px; transform: rotate(-20deg) scale(0.8); }
+.right { right: 50px; transform: rotate(20deg) scale(0.8); }
+
+/* STEM */
+.stem {
+    width: 8px;
+    height: 250px;
+    background: linear-gradient(to top,#0f766e,#5eead4);
+    border-radius: 4px;
+    animation: grow 1.5s forwards;
+    transform-origin: bottom;
+}
+
+@keyframes grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+/* LEAVES */
+.leaf {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(145deg,#0f766e,#34d399);
+    border-radius: 50% 0 50% 0;
+}
+.l1 { left: -45px; top: 40%; }
+.l2 { right: -45px; top: 20%; transform: scaleX(-1); }
+
+/* FLOWER */
+.flower {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 90px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: bloom 1s forwards;
+    filter: drop-shadow(0 0 20px rgba(178,223,219,0.9));
+}
+
+@keyframes bloom {
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+/* PETALS */
+.petal {
+    position: absolute;
+    width: 45px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, #fff, #c8f7f3);
+    border-radius: 50%;
+}
+
+.petal:nth-child(1){ transform: rotate(0deg) translateY(-25px); }
+.petal:nth-child(2){ transform: rotate(60deg) translateY(-25px); }
+.petal:nth-child(3){ transform: rotate(120deg) translateY(-25px); }
+.petal:nth-child(4){ transform: rotate(180deg) translateY(-25px); }
+.petal:nth-child(5){ transform: rotate(240deg) translateY(-25px); }
+.petal:nth-child(6){ transform: rotate(300deg) translateY(-25px); }
+
+/* CENTER */
+.center-dot {
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle,#fff176,#ffd54f);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(255,235,59,0.9);
+}
+
+/* GRASS */
+.grass {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    gap: 10px;
+}
+.left-grass { left: 0; }
+.right-grass { right: 0; }
+
+.grass span {
+    width: 6px;
+    background: linear-gradient(to top,#14532d,#22c55e);
+    border-radius: 50px;
+    transform-origin: bottom;
+}
+
+.left-grass span:nth-child(1){ height:110px; transform: rotate(-25deg); }
+.left-grass span:nth-child(2){ height:140px; transform: rotate(-10deg); }
+.left-grass span:nth-child(3){ height:90px; transform: rotate(-35deg); }
+
+.right-grass span:nth-child(1){ height:110px; transform: rotate(25deg); }
+.right-grass span:nth-child(2){ height:140px; transform: rotate(10deg); }
+.right-grass span:nth-child(3){ height:90px; transform: rotate(35deg); }
+
+/* BEAUTIFUL ROSE */
+.rose {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #ff4d6d, #800020);
+    border-radius: 50%;
+    animation: floatRose 6s infinite ease-in-out;
+    opacity: 0;
+}
+
+/* PETALS */
+.rose::before,
+.rose::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #ff4d6d, #800020);
+    border-radius: 50%;
+}
+
+.rose::before {
+    top: -10px;
+    left: 0;
+}
+
+.rose::after {
+    left: 10px;
+    top: 0;
+}
+
+/* ANIMATION */
+@keyframes floatRose {
+    0% {
+        transform: translateY(0) scale(0.3);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(-100px) scale(1);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-300px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* FIREFLIES */
+.firefly {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffeb3b;
+    animation: float 4s infinite;
+}
+
+.firefly:nth-child(1){ left:20%; bottom:10%; }
+.firefly:nth-child(2){ left:80%; bottom:20%; }
+.firefly:nth-child(3){ left:50%; bottom:5%; }
+
+@keyframes float {
+    0%{ transform:translateY(0); opacity:0; }
+    50%{ opacity:1; }
+    100%{ transform:translateY(-200px); opacity:0; }
+}
